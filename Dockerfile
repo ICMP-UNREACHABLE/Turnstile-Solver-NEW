@@ -23,7 +23,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxfixes3 \
     libxrandr2 \
     xdg-utils \
+    xvfb \
     && rm -rf /var/lib/apt/lists/*
+
+# Docker 内 Firefox 沙盒需要 user namespace，容器默认 EPERM，禁用之
+ENV MOZ_DISABLE_CONTENT_SANDBOX=1
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
@@ -39,4 +43,4 @@ COPY . .
 EXPOSE 5072
 
 # 默认启动参数（可根据需要调整 --browser_type、--thread、--proxy 等）
-CMD ["python", "api.py", "--host", "0.0.0.0", "--port", "5072", "--browser_type", "chromium"]
+CMD ["xvfb-run", "--auto-servernum", "python", "api.py", "--host", "0.0.0.0", "--port", "5072", "--browser_type", "camoufox"]
