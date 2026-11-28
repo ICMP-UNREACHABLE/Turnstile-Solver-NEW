@@ -2,3 +2,4 @@ quart
 patchright
 rich
 psutil
+camoufox

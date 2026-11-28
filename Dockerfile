@@ -28,8 +28,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# 安装 patchright chromium（README 中默认 --browser_type 为 chrome，如需使用 chromium 可通过参数或安装对应浏览器指定）
+# 安装 patchright chromium（默认浏览器之一，可通过 --browser_type 参数指定）
 RUN python -m patchright install chromium
+
+# 安装 camoufox 浏览器二进制（--browser_type camoufox 使用；x86_64 构建）
+RUN python -m camoufox fetch
 
 COPY . .
 
