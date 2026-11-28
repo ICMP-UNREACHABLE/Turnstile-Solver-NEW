@@ -24,6 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxrandr2 \
     xdg-utils \
     xvfb \
+    xauth \
     && rm -rf /var/lib/apt/lists/*
 
 # Docker 内 Firefox 沙盒需要 user namespace，容器默认 EPERM，禁用之
