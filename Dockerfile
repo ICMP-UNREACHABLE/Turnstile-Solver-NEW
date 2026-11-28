@@ -38,6 +38,9 @@ RUN python -m patchright install chromium
 # 安装 camoufox 浏览器二进制（--browser_type camoufox 使用；x86_64 构建）
 RUN python -m camoufox fetch
 
+# Xvfb 需要 X11 unix socket 目录，slim 镜像里不存在会导致 xvfb-run 直接退出(exit 3)
+RUN mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
+
 COPY . .
 
 EXPOSE 5072
